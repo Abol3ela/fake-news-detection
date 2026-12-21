@@ -25,3 +25,20 @@ An end-to-end supervised NLP pipeline for binary classification of English news 
    ```bash
    git clone [https://github.com/Abol3ela/fake-news-detection.git](https://github.com/Abol3ela/fake-news-detection.git)
    cd fake-news-detection
+   ```
+
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the offline web dashboard:
+   ```bash
+   python app_v2.py
+   ```
+   *(Or `uvicorn app_v2:app --reload` depending on your entry point, then open `http://127.0.0.1:8000` in your browser.)*
+
+## Limitations & Future Work
+- **Stylometric Shortcuts:** Residual corpus cues such as `via` can still cause false positives on out-of-domain articles.
+- **Domain & Temporal Shift:** Trained mainly on 2016–2018 US political news; very short snippets or newer out-of-vocabulary entities reduce confidence.
+- **Future Improvements:** Fine-tuning Transformer models (BERT/RoBERTa/DeBERTa), Platt Scaling probability calibration, and RAG-based claim verification.
